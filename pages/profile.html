@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>My profile · Loopy</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/profile.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/reviews.css">
+</head>
+
+<body>
+
+<div id="header"></div>
+<script type="module" src="../js/header.js"></script>
+
+<main class="profile-page">
+
+    <nav class="account-nav" aria-label="Account">
+        <a href="profile.html" aria-current="page">Profile</a>
+        <a href="chat.html">Chats</a>
+        <a href="listings.html">Listings</a>
+        <a href="settings.html">Settings</a>
+    </nav>
+
+    <p id="status"
+       class="status"
+       role="status"
+       aria-live="polite">
+        Connecting to Firebase…
+    </p>
+
+    <noscript>
+        <p>Enable JavaScript to edit your profile.</p>
+    </noscript>
+
+    <form id="profile-form">
+
+        <fieldset id="profile-fields" disabled>
+
+            <legend class="sr-only">
+                Edit your profile
+            </legend>
+
+            <!-- PROFILE HEADER -->
+
+            <section class="profile-header"
+                     aria-label="Personal information">
+
+                <div class="profile-header-main">
+
+                    <div class="avatar-area">
+
+                        <div class="avatar">
+
+                            <img id="avatar-image"
+                                 alt="Your profile photo"
+                                 hidden>
+
+                            <span id="avatar-placeholder"
+                                  aria-hidden="true">
+                                👤
+                            </span>
+
+                            <details class="avatar-menu">
+
+                                <summary aria-label="Edit profile photo">
+                                    <svg viewBox="0 0 24 24"
+                                         aria-hidden="true">
+                                        <path d="M12 20h9"></path>
+                                        <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"></path>
+                                    </svg>
+                                </summary>
+
+                                <div class="avatar-menu-list">
+
+                                    <label class="avatar-menu-item">
+                                        Change photo
+
+                                        <input id="avatar-file"
+                                               type="file"
+                                               accept="image/jpeg,image/png,image/webp"
+                                               class="sr-only">
+                                    </label>
+
+                                    <button id="remove-avatar"
+                                            class="avatar-menu-item"
+                                            type="button"
+                                            hidden>
+                                        Remove photo
+                                    </button>
+
+                                </div>
+
+                            </details>
+
+                        </div>
+
+                    </div>
+
+                    <div class="personal-fields">
+
+                        <h1 id="name"
+                            class="profile-name">
+                        </h1>
+
+                        <p id="nickname"
+                           class="profile-nickname">
+                        </p>
+
+                        <div class="profile-detail-fields">
+
+                            <div class="profile-detail">
+
+                                <svg viewBox="0 0 24 24"
+                                     aria-hidden="true">
+                                    <path d="M5 3h14v18H5z"></path>
+                                    <path d="M9 7h6"></path>
+                                    <path d="M9 11h6"></path>
+                                    <path d="M9 15h4"></path>
+                                </svg>
+
+                                <div class="profile-detail-content">
+
+                                    <div class="select-wrap">
+
+                                        <select id="service"
+                                                aria-label="Service">
+
+                                            <option value="">
+                                                Type of service
+                                            </option>
+
+                                            <option>Cleaning</option>
+                                            <option>Tutoring</option>
+                                            <option>Beauty</option>
+                                            <option>Home repairs</option>
+                                            <option>Fitness</option>
+                                            <option>Catering</option>
+                                            <option>Events</option>
+                                            <option>Tattoo</option>
+                                            <option>Other</option>
+
+                                        </select>
+
+                                        <svg class="select-arrow"
+                                             viewBox="0 0 24 24"
+                                             aria-hidden="true">
+                                            <path d="m6 9 6 6 6-6"></path>
+                                        </svg>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="profile-detail">
+
+                                <svg viewBox="0 0 24 24"
+                                     aria-hidden="true">
+                                    <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+                                    <circle cx="12" cy="10" r="2.5"></circle>
+                                </svg>
+
+                                <div class="profile-detail-content">
+
+                                    <input id="location"
+                                           maxlength="100"
+                                           placeholder="City, country"
+                                           autocomplete="address-level2"
+                                           aria-label="Location">
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <a href="settings.html"
+                           class="edit-settings-link">
+                            <span>◆</span>
+                            Edit name and nickname in Settings
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="profile-header-actions">
+
+                    <button id="preview-profile"
+                            class="header-action header-action-primary"
+                            type="button">
+
+                        <svg viewBox="0 0 24 24"
+                             aria-hidden="true">
+                            <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"></path>
+                            <circle cx="12" cy="12" r="2.5"></circle>
+                        </svg>
+
+                        <span>Preview profile</span>
+
+                        <svg class="action-arrow"
+                             viewBox="0 0 24 24"
+                             aria-hidden="true">
+                            <path d="M7 17 17 7"></path>
+                            <path d="M8 7h9v9"></path>
+                        </svg>
+
+                    </button>
+
+                    <button id="share-profile"
+                            class="header-action"
+                            type="button">
+
+                        <svg viewBox="0 0 24 24"
+                             aria-hidden="true">
+                            <path d="M10 13a5 5 0 0 0 7.07.07l2-2A5 5 0 0 0 12 4l-1.15 1.15"></path>
+                            <path d="M14 11a5 5 0 0 0-7.07-.07l-2 2A5 5 0 0 0 12 20l1.15-1.15"></path>
+                        </svg>
+
+                        <span>Share profile</span>
+
+                        <svg class="action-arrow"
+                             viewBox="0 0 24 24"
+                             aria-hidden="true">
+                            <path d="M7 17 17 7"></path>
+                            <path d="M8 7h9v9"></path>
+                        </svg>
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- MAIN PROFILE GRID -->
+
+            <div class="profile-content-grid">
+
+                <div class="profile-left-column">
+
+                    <!-- ABOUT -->
+
+                    <section class="form-section about-section">
+
+                        <h2 class="section-title">
+                            About you
+                        </h2>
+
+                        <textarea id="description"
+                                  maxlength="500"
+                                  rows="4"
+                                  placeholder="Write your description here…"></textarea>
+
+                        <span id="description-count"
+                              class="description-count">
+                            0 / 500
+                        </span>
+
+                    </section>
+
+
+                    <!-- SKILLS -->
+
+                    <section class="form-section skills-section"
+                             aria-labelledby="skills-title">
+
+                        <h2 id="skills-title">
+                            What can you help with?
+                        </h2>
+
+                        <div id="skills-list"
+                             class="chips">
+                        </div>
+
+                        <div class="add-skill">
+
+                            <label class="sr-only"
+                                   for="skill-input">
+                                Add a skill
+                            </label>
+
+                            <input id="skill-input"
+                                   maxlength="50"
+                                   placeholder="e.g. Deep cleaning">
+
+                            <button id="add-skill"
+                                    type="button"
+                                    class="small-button">
+                                + Add
+                            </button>
+
+                        </div>
+
+                        <p class="hint">
+                            Add up to 10 skills. Click × to remove one.
+                        </p>
+
+                    </section>
+
+
+                    <!-- PHOTOS -->
+
+                    <section class="form-section photos-section"
+                             aria-labelledby="photos-title">
+
+                        <h2 id="photos-title">
+                            Add some photos:
+                        </h2>
+
+                        <label class="upload-zone">
+
+                            <span class="upload-icon">▧</span>
+
+                            <strong>Upload photos</strong>
+
+                            <span class="hint">
+                                JPG, PNG or WEBP · up to 5 MB each · 6 photos
+                            </span>
+
+                            <input id="gallery-files"
+                                   type="file"
+                                   accept="image/jpeg,image/png,image/webp"
+                                   multiple
+                                   class="sr-only">
+
+                        </label>
+
+                        <div id="gallery"
+                             class="gallery">
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- AVAILABILITY -->
+
+                <section class="form-section availability-section"
+                         aria-labelledby="time-title">
+
+                    <h2 id="time-title">
+                        Choose free time:
+                    </h2>
+
+                    <div class="calendar-toolbar">
+
+                        <button id="previous-week"
+                                type="button"
+                                class="arrow"
+                                aria-label="Previous week">
+                            ‹
+                        </button>
+
+                        <strong id="week-label"></strong>
+
+                        <button id="next-week"
+                                type="button"
+                                class="arrow"
+                                aria-label="Next week">
+                            ›
+                        </button>
+
+                    </div>
+
+                    <p class="hint">
+                        Select the one-hour slots when you are available.
+                        Times use your local time zone:
+                        <span id="timezone"></span>.
+                    </p>
+
+                    <div class="calendar-scroll">
+
+                        <div id="calendar"
+                             class="calendar"
+                             aria-label="Availability calendar">
+                        </div>
+
+                    </div>
+
+                    <div class="selected-time">
+
+                        <span>▦ Available time</span>
+
+                        <strong id="selected-count">
+                            0 slots selected
+                        </strong>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button id="save-draft"
+                                type="button"
+                                class="button button-secondary">
+                            Save draft
+                        </button>
+
+                        <button id="publish-profile"
+                                type="submit"
+                                class="button button-primary">
+                            Publish profile
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </fieldset>
+
+    </form>
+
+    <section id="profile-reviews" class="loopy-reviews" data-view="own" aria-labelledby="reviews-title" hidden>
+        <div class="review-heading">
+            <h2 id="reviews-title">Reviews</h2>
+        </div>
+        <p id="review-summary" role="status">Loading reviews…</p>
+        <ul id="review-list" aria-label="Received reviews"></ul>
+    </section>
+</main>
+
+<script type="module" src="../js/profile.js"></script>
+<script type="module" src="../js/reviews.js"></script>
+<script src="../js/footer.js" defer></script>
+
+</body>
+</html>

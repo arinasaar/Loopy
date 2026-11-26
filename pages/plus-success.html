@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Welcome to Loopy Plus!</title>
+
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/plus-success.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div id="header"></div>
+<script type="module" src="../js/header.js"></script>
+
+<main class="plus-success-page" id="plus-success-page" hidden>
+
+    <section class="plus-success-image">
+        <img
+            src="../images/plus-success.png"
+            alt="Loopy Plus member giving two thumbs up"
+        >
+    </section>
+
+    <section class="plus-success-content">
+
+        <div class="plus-success-badge">
+            <span class="plus-success-check">✓</span>
+            <span>Subscription active</span>
+        </div>
+
+        <h1>Welcome to<br>Loopy Plus!</h1>
+
+        <p class="plus-success-description">
+            Your subscription is active.<br>
+            Let's make everyday life a little<br>
+            easier.
+        </p>
+
+        <button
+            id="plus-success-manage"
+            class="plus-success-manage"
+            type="button"
+            disabled
+        >
+            Manage subscription
+        </button>
+
+        <p
+            id="plus-success-error"
+            class="plus-success-error"
+            role="alert"
+        ></p>
+
+        <p class="plus-success-price">
+            Loopy Plus · €4.79 / month
+        </p>
+
+    </section>
+
+</main>
+
+<div
+    id="plus-success-loading"
+    class="plus-success-loading"
+    role="status"
+    aria-live="polite"
+>
+    Checking your subscription...
+</div>
+
+<script type="module" src="../js/plus-success.js"></script>
+<script src="../js/footer.js" defer></script>
+
+</body>
+</html>

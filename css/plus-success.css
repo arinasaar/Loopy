@@ -1,0 +1,258 @@
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    overflow-x: clip;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #FFFFFF;
+    color: #252525;
+    font-family: "DM Sans", sans-serif;
+    overflow-x: clip;
+}
+
+#header {
+    width: 100%;
+}
+
+.plus-success-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.72fr);
+    align-items: center;
+    gap: clamp(35px, 4.5vw, 70px);
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: clamp(45px, 6vw, 85px) clamp(24px, 6vw, 90px) 90px;
+}
+
+.plus-success-page[hidden] {
+    display: none;
+}
+
+.plus-success-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+}
+
+.plus-success-image img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.plus-success-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: center;
+    min-width: 0;
+}
+
+.plus-success-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    margin-bottom: 32px;
+    border-radius: 30px;
+    background: #F0EBFC;
+    color: #8263E8;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.plus-success-check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    background: #8263E8;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.plus-success-content h1 {
+    margin: 0 0 12px;
+    color: #252525;
+    font-size: clamp(38px, 3.5vw, 48px);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -1.2px;
+}
+
+.plus-success-description {
+    margin: 0;
+    color: #777777;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.45;
+}
+
+.plus-success-manage {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    margin-top: 28px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    background: #8263E8;
+    color: #FFFFFF;
+    font-family: "DM Sans", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.plus-success-manage:hover:not(:disabled) {
+    background: #7352D6;
+}
+
+.plus-success-manage:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.plus-success-manage:focus-visible {
+    outline: 2px solid #8263E8;
+    outline-offset: 4px;
+}
+
+.plus-success-error {
+    margin: 10px 0 0;
+    color: #D14343;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.plus-success-error:empty {
+    display: none;
+}
+
+.plus-success-price {
+    margin: 45px 0 0;
+    color: #999999;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.plus-success-loading {
+    padding: 90px 24px;
+    text-align: center;
+    color: #777777;
+    font-size: 17px;
+}
+
+.plus-success-loading[hidden] {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .plus-success-page {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 30px;
+        padding: 45px 4% 70px;
+    }
+
+    .plus-success-content h1 {
+        font-size: clamp(32px, 3.5vw, 42px);
+    }
+
+    .plus-success-description {
+        font-size: 17px;
+    }
+
+    .plus-success-price {
+        margin-top: 35px;
+    }
+}
+
+@media (max-width: 700px) {
+    .plus-success-page {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 35px;
+        max-width: 550px;
+        padding: 35px 6% 65px;
+    }
+
+    .plus-success-image {
+        width: 100%;
+    }
+
+    .plus-success-image img {
+        width: 100%;
+        height: auto;
+    }
+
+    .plus-success-content {
+        align-self: stretch;
+    }
+
+    .plus-success-content h1 {
+        font-size: 36px;
+        line-height: 1.15;
+    }
+
+    .plus-success-badge {
+        margin-bottom: 25px;
+    }
+
+    .plus-success-manage {
+        margin-top: 25px;
+    }
+
+    .plus-success-price {
+        margin-top: 35px;
+    }
+}
+
+@media (max-width: 380px) {
+    .plus-success-page {
+        padding: 25px 5% 50px;
+    }
+
+    .plus-success-content h1 {
+        font-size: 30px;
+    }
+
+    .plus-success-description {
+        font-size: 15px;
+    }
+
+    .plus-success-badge {
+        padding: 9px 14px;
+        font-size: 13px;
+    }
+
+    .plus-success-manage {
+        font-size: 14px;
+        padding: 11px 20px;
+    }
+
+    .plus-success-price {
+        font-size: 13px;
+    }
+}

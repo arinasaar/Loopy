@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loopy Plus — Subscription</title>
+
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/plus.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://js.stripe.com/v3/"></script>
+</head>
+
+<body>
+
+<div id="header"></div>
+<script type="module" src="../js/header.js"></script>
+
+<main class="plus-page">
+
+    <section class="plus-info">
+        <h1>Get Loopy Plus</h1>
+
+        <p class="plus-subtitle">
+            A little extra for your everyday life.
+        </p>
+
+        <div class="plus-plan">
+            <h2>
+                Loopy Plus
+                <span class="plus-sparkle">✧</span>
+            </h2>
+
+            <div class="plus-price">
+                <strong>€4.79</strong>
+                <span>/ month</span>
+            </div>
+
+            <ul class="plus-benefits">
+                <li>Everything in Loopy Free</li>
+                <li>Highlight your profile</li>
+                <li>A discount on every sixth booking</li>
+                <li>Priority support</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="plus-payment">
+        <h2>Payment details</h2>
+
+        <form id="plus-payment-form">
+
+            <div class="plus-fields-row">
+                <div class="plus-field">
+                    <label for="first-name">First name</label>
+                    <input
+                        type="text"
+                        id="first-name"
+                        name="firstName"
+                        autocomplete="given-name"
+                        required
+                    >
+                </div>
+
+                <div class="plus-field">
+                    <label for="last-name">Last name</label>
+                    <input
+                        type="text"
+                        id="last-name"
+                        name="lastName"
+                        autocomplete="family-name"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="plus-field">
+                <label for="payment-email">Email</label>
+                <input
+                    type="email"
+                    id="payment-email"
+                    name="email"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="plus-field">
+                <label>Card number</label>
+                <div id="card-number-element" class="plus-card-element"></div>
+            </div>
+
+            <div class="plus-fields-row">
+                <div class="plus-field">
+                    <label>Expiry date</label>
+                    <div id="card-expiry-element" class="plus-card-element"></div>
+                </div>
+
+                <div class="plus-field">
+                    <label>CVV</label>
+                    <div id="card-cvc-element" class="plus-card-element"></div>
+                </div>
+            </div>
+
+            <p id="plus-payment-error" class="plus-payment-error" role="alert"></p>
+
+            <div class="plus-total">
+                <strong>Total today</strong>
+                <strong>€4.79</strong>
+            </div>
+
+            <button
+                type="submit"
+                id="plus-submit"
+                class="plus-submit"
+                disabled
+            >
+                Subscribe for €4.79 / month
+            </button>
+
+            <p id="plus-payment-note" class="plus-payment-note">
+                Secure payment powered by Stripe. Test mode.
+            </p>
+
+        </form>
+    </section>
+
+</main>
+
+<script type="module" src="../js/plus.js"></script>
+<script src="../js/footer.js" defer></script>
+
+</body>
+</html>

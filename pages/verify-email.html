@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Email — Loopy</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #faf9ff;
+            font-family: Arial, sans-serif;
+        }
+
+        .card {
+            width: 90%;
+            max-width: 420px;
+            padding: 40px;
+            background: white;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(130, 99, 232, 0.15);
+        }
+
+        h1 {
+            color: #8263E8;
+        }
+
+        p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        button {
+            padding: 14px 25px;
+            border: none;
+            border-radius: 25px;
+            background: #8263E8;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Verify your email</h1>
+        <p>Loopy needs to verify your email before you can subscribe.</p>
+        <p id="status">Checking your account...</p>
+        <button id="retry" hidden>Resend verification email</button>
+    </div>
+
+    <script type="module">
+        import { auth } from "../js/firebase.js";
+
+        import {
+            onAuthStateChanged,
+            sendEmailVerification
+        } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
+
+        const status = document.getElementById("status");
+        const retry = document.getElementById("retry");
+
+        let currentUser = null;
+        let sending = false;
+
+        async function sendVerification() {
+            if (!currentUser || sending) return;
+
+            sending = true;
+            retry.disabled = true;
+
+            try {
+                await currentUser.reload();
+
+                if (currentUser.emailVerified) {
+                    status.textContent = "Your email is already verified!";
+                    retry.hidden = true;
+                    return;
+                }
+
+                await sendEmailVerification(currentUser);
+
+                status.textContent =
+                    "Verification email sent! Check your inbox and spam folder.";
+
+                retry.hidden = false;
+            } catch (error) {
+                status.textContent = "Error: " + error.message;
+                retry.hidden = false;
+            } finally {
+                sending = false;
+                retry.disabled = false;
+            }
+        }
+
+        retry.addEventListener("click", sendVerification);
+
+        onAuthStateChanged(auth, async user => {
+            if (!user) {
+                status.textContent =
+                    "Please log in to your Loopy account first.";
+                return;
+            }
+
+            currentUser = user;
+            await sendVerification();
+        });
+    </script>
+</body>
+</html>

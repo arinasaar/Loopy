@@ -1,0 +1,111 @@
+/* Page layout */
+html {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    margin: 0;
+    background: #fff;
+    color: #252525;
+    font-family: "DM Sans", Arial, sans-serif;
+}
+
+.goodbye-page {
+    flex: 1 0 auto;
+    width: 100%;
+}
+
+.goodbye-layout {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(24px, 4%, 58px);
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 12px 32px 0;
+}
+
+.goodbye-art {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    justify-self: end;
+}
+
+/* Logout message */
+.goodbye-message {
+    padding-top: clamp(40px, 6vw, 88px);
+}
+
+.goodbye-message h1 {
+    margin: 0;
+    font-size: clamp(32px, 3.5vw, 48px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    text-decoration-line: underline;
+    text-decoration-color: #398bd4;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 3px;
+}
+
+.goodbye-message p {
+    max-width: 31ch;
+    margin: 24px 0 38px;
+    font-size: clamp(16px, 1.5vw, 20px);
+    line-height: 1.45;
+}
+
+/* Login button */
+.goodbye-login {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 170px;
+    min-height: 50px;
+    padding: 12px 32px;
+    border-radius: 999px;
+    background: #f6ae30;
+    color: #202020;
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.goodbye-login:hover {
+    background: #ffa51b;
+}
+
+.goodbye-login:focus-visible {
+    outline: 3px solid #7851bf;
+    outline-offset: 4px;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    .goodbye-layout {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 20px;
+        padding: 16px 20px 32px;
+    }
+
+    .goodbye-art {
+        width: min(100%, 300px);
+    }
+
+    .goodbye-message {
+        padding-top: 0;
+        text-align: center;
+    }
+
+    .goodbye-message p {
+        margin: 16px auto 24px;
+    }
+}

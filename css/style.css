@@ -1,0 +1,521 @@
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #fff;
+    color: #222;
+}
+
+main {
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 24px;
+    background: white;
+    border-radius: 12px;
+}
+
+button {
+    padding: 10px 16px;
+    cursor: pointer;
+}
+.hero {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    gap: 40px;
+
+    width: 100%;
+    margin: 0;
+    padding: 40px 5%;
+
+    border-top: 24px solid #ffffff;
+    background-color: #FFE08A;
+
+    font-family: Arial, sans-serif;
+    padding-bottom: 0;
+    align-items: stretch;
+}
+
+
+.hero-picture {
+    order: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    flex: 1.5;
+    min-width: 0;
+}
+
+.hero-picture img {
+    display: block;
+    width: 100%;
+    max-width: 620px;
+    height: auto;
+}
+
+
+.hero-text {
+    order: 1;
+    flex: 1;
+    min-width: 0;
+    align-self: center;
+    padding-bottom: 40px;
+    font-family: "DM Sans", sans-serif;
+}
+
+.hero-text h1 {
+    margin: 0 0 24px;
+
+    color: #171717;
+    font-size: clamp(36px, 4.5vw, 64px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -2px;
+}
+
+.hero-text p {
+    max-width: 420px;
+    margin: 0;
+
+    color: #252525;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+
+/* ABOUT LOOPY */
+
+.about {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    padding: 40px 6% 60px;
+    background-color: #ffffff;
+    font-family: "DM Sans", sans-serif;
+}
+
+.about-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.about-text h2 {
+    margin: 0 0 30px;
+    font-size: 48px;
+    font-weight: 700;
+    color: #252525;
+}
+
+.about-text p {
+    max-width: 550px;
+    margin: 0 0 24px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #252525;
+}
+
+.about-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 40px;
+    background-color: #f4ad32;
+    color: #252525;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.about-picture {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.about-picture img {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+}
+
+@media (max-width: 768px) {
+    .about {
+        flex-direction: column;
+        padding: 50px 6%;
+        gap: 30px;
+    }
+
+    .about-text h2 {
+        font-size: 36px;
+    }
+
+    .about-text p {
+        font-size: 16px;
+    }
+}
+
+
+/* WHY CHOOSE LOOPY */
+
+.why {
+    background-image: url("../images/why-bg.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    padding: 55px 6% 70px;
+    text-align: center;
+    font-family: "DM Sans", sans-serif;
+    color: #FFFFFF;
+}
+
+.why h2 {
+    margin: 0 0 45px;
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.why-items {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+.why-item {
+    flex: 1;
+    max-width: 260px;
+}
+
+.why-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 16px;
+    color: #F4AD32;
+}
+
+.why-icon img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.why-item h3 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.why-item p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+    .why {
+        padding: 45px 6% 55px;
+    }
+
+    .why h2 {
+        font-size: 34px;
+    }
+
+    .why-items {
+        flex-direction: column;
+        align-items: center;
+        gap: 35px;
+    }
+}
+
+
+/* PRICING */
+
+.pricing {
+    background: #FFFFFF;
+    padding: 70px 6% 20px;
+    text-align: center;
+    font-family: "DM Sans", sans-serif;
+    color: #252525;
+}
+
+.pricing h2 {
+    font-size: 42px;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+
+.pricing-subtitle {
+    font-size: 17px;
+    margin: 0 0 45px;
+}
+
+.pricing-cards {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+}
+
+.pricing-card {
+    box-sizing: border-box;
+    width: 350px;
+    padding: 30px;
+    border: 1px solid #AAAAAA;
+    border-radius: 25px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+}
+
+.pricing-card h3 {
+    font-size: 26px;
+    margin: 0 0 5px;
+}
+
+.price {
+    font-size: 38px;
+    font-weight: 700;
+}
+
+.price span {
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.pricing-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 25px 0 35px;
+    flex: 1;
+}
+
+.pricing-card li {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.pricing-card li::before {
+    content: "✓";
+    margin-right: 10px;
+}
+
+.pricing-button {
+    display: block;
+    background: #F4AD32;
+    color: #252525;
+    text-decoration: none;
+    text-align: center;
+    padding: 12px;
+    border-radius: 30px;
+    font-weight: 600;
+}
+
+.plus-card {
+    border: 2px solid #8263E8;
+}
+
+.plus-button {
+    background: #8263E8;
+    color: #FFFFFF;
+}
+
+@media (max-width: 768px) {
+    .pricing-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .pricing-card {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .pricing h2 {
+        font-size: 32px;
+    }
+}
+
+
+/* FAQ SECTION */
+
+.faq {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    box-sizing: border-box;
+
+    min-height: 400px;
+    padding: 45px 12% 45px 0;
+
+    background-color: #FFFFFF;
+    font-family: "DM Sans", sans-serif;
+    color: #252525;
+    overflow: hidden;
+}
+
+.faq-picture {
+    position: absolute;
+    left: -90px;
+    top: 43%;
+    transform: translateY(-50%);
+
+    width: 55%;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.faq-picture img {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+}
+
+.faq-text {
+    position: relative;
+    z-index: 1;
+    width: 43%;
+    flex: none;
+}
+
+.faq-text h2 {
+    margin: 0 0 20px;
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.faq-text p {
+    margin: 0 0 35px;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.faq-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    padding: 12px 40px;
+    background-color: #F4AD32;
+    color: #252525;
+
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.faq-button span {
+    font-size: 24px;
+    line-height: 1;
+}
+
+/* FAQ MOBILE */
+
+
+/* FAQ - MOBILE */
+
+@media (max-width: 768px) {
+    .faq {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: auto;
+        padding: 50px 6%;
+        gap: 30px;
+    }
+
+    .faq-picture {
+        position: relative;
+        left: -12%;
+        top: auto;
+        transform: none;
+        width: 115%;
+        justify-content: flex-start;
+    }
+
+    .faq-picture img {
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+    }
+
+    .faq-text {
+        position: relative;
+        width: 100%;
+        text-align: center;
+    }
+
+    .faq-text h2 {
+        font-size: 34px;
+    }
+
+    .faq-text p {
+        font-size: 16px;
+    }
+}
+/* Mobile home banner */
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        width: 100%;
+        padding: 22px 0 0;
+        border-top: 0;
+        border-radius: 20px;
+        overflow: hidden;
+        background: #ffe08a;
+    }
+
+    .hero-text {
+        order: 0;
+        flex: none;
+        align-self: stretch;
+        padding: 0 20px;
+    }
+
+    .hero-text h1 {
+        max-width: 15ch;
+        margin: 0 0 12px;
+        font-size: clamp(30px, 7.5vw, 40px);
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -1.5px;
+    }
+
+    .hero-text p {
+        max-width: 44ch;
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    .hero-picture {
+        order: 1;
+        flex: none;
+        justify-content: center;
+        align-items: flex-end;
+        width: 100%;
+        margin: 0;
+    }
+
+    .hero-picture img {
+        display: block;
+        width: 100%;
+        max-width: 460px;
+        height: auto;
+        margin: 0;
+    }
+}
+

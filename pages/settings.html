@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Settings · Loopy</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/settings.css">
+</head>
+
+<script type="module" src="../js/settings.js"></script>
+<script type="module" src="../js/subscription-status.js"></script>
+
+<body>
+
+<div id="header"></div>
+<script type="module" src="../js/header.js"></script>
+
+<main class="settings-page">
+
+    <nav class="account-nav" aria-label="Account">
+        <a href="profile.html">Profile</a>
+        <a href="chat.html">Chats</a>
+        <a href="listings.html">Listings</a>
+        <a href="settings.html" aria-current="page">Settings</a>
+    </nav>
+
+    <h1>Settings</h1>
+
+    <form id="settings-form">
+
+        <section class="personal-section" aria-labelledby="personal-title">
+
+            <h2 id="personal-title">Personal information</h2>
+
+            <div class="personal-fields">
+
+                <div class="field-row">
+                    <label for="first-name">First name:</label>
+
+                    <input
+                        id="first-name"
+                        name="firstName"
+                        type="text"
+                        autocomplete="given-name"
+                        maxlength="80"
+                        placeholder="Your first name"
+                    >
+                </div>
+
+                <div class="field-row">
+                    <label for="last-name">Last name:</label>
+
+                    <input
+                        id="last-name"
+                        name="lastName"
+                        type="text"
+                        autocomplete="family-name"
+                        maxlength="80"
+                        placeholder="Your last name"
+                    >
+                </div>
+
+                <div class="field-row">
+                    <label for="nickname">Nickname:</label>
+
+                    <input
+                        id="nickname"
+                        name="nickname"
+                        type="text"
+                        autocomplete="nickname"
+                        maxlength="30"
+                        placeholder="Your nickname"
+                    >
+                </div>
+
+                <div class="field-row">
+                    <label for="telephone">Telephone:</label>
+
+                    <input
+                        id="telephone"
+                        name="telephone"
+                        type="tel"
+                        autocomplete="tel"
+                        maxlength="30"
+                        placeholder="Your telephone"
+                    >
+                </div>
+
+                <div class="field-row">
+                    <label for="email">E-mail:</label>
+
+                    <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        autocomplete="email"
+                        placeholder="Your e-mail"
+                    >
+                </div>
+
+            </div>
+
+            <div class="save-actions">
+                <button
+                    id="save-settings"
+                    class="save-button"
+                    type="submit"
+                    name="action"
+                    value="information"
+                    disabled
+                >
+                    Save information
+                </button>
+            </div>
+
+            <p
+                id="information-status"
+                class="settings-status"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+        </section>
+
+        <section class="password-section" aria-labelledby="password-title">
+
+            <h2 id="password-title">Password &amp; security</h2>
+
+            <p class="section-description">
+                You will need to log back in after changing your password.
+            </p>
+
+            <div class="password-fields">
+
+                <div class="field-row">
+                    <label for="current-password">Current password:</label>
+
+                    <input
+                        id="current-password"
+                        name="currentPassword"
+                        type="password"
+                        autocomplete="current-password"
+                    >
+                </div>
+
+                <div class="field-row">
+                    <label for="new-password">New password:</label>
+
+                    <input
+                        id="new-password"
+                        name="newPassword"
+                        type="password"
+                        autocomplete="new-password"
+                    >
+                </div>
+
+                <div class="field-row">
+                    <label for="confirm-password">
+                        Repeat new password:
+                    </label>
+
+                    <input
+                        id="confirm-password"
+                        name="confirmPassword"
+                        type="password"
+                        autocomplete="new-password"
+                    >
+                </div>
+
+            </div>
+
+            <div class="save-actions">
+                <button
+                    id="change-password"
+                    class="save-button"
+                    type="submit"
+                    name="action"
+                    value="password"
+                    formnovalidate
+                    disabled
+                >
+                    Change password
+                </button>
+            </div>
+
+            <p
+                id="settings-status"
+                class="settings-status"
+                role="status"
+                aria-live="polite"
+            >
+                Loading your settings…
+            </p>
+
+        </section>
+
+        <div class="settings-bottom">
+
+            <section class="plus-card" aria-labelledby="plus-title">
+
+                <div class="plus-heading">
+
+                    <h2 id="plus-title">
+                        Loopy Plus <span aria-hidden="true">✧</span>
+                    </h2>
+
+                    <span
+                        id="subscription-status"
+                        class="subscription-status"
+                    >
+                        Not loaded
+                    </span>
+
+                </div>
+
+                <p id="subscription-description">
+                    Extra visibility and exclusive features with Loopy Plus.
+                </p>
+
+                <button
+                    id="manage-subscription"
+                    class="subscription-button"
+                    type="button"
+                    disabled
+                >
+                    Manage subscription
+                </button>
+
+            </section>
+
+            <section class="notifications" aria-labelledby="notifications-title">
+    <h2 id="notifications-title">Notifications</h2>
+
+    <label class="notification-row">
+        <span class="notification-text">
+            <span class="notification-title">Chat messages</span>
+            <span class="notification-hint">
+                Notify me when I receive a new chat message.
+            </span>
+        </span>
+
+        <span class="switch">
+            <input
+                id="chat-notifications"
+                name="chatNotifications"
+                type="checkbox"
+                role="switch"
+            >
+            <span class="switch-track"></span>
+        </span>
+    </label>
+                <p id="chat-notifications-status" role="status"></p>
+</section>
+
+        </div>
+
+    </form>
+
+    <section class="delete-account-section"
+             aria-labelledby="delete-title">
+
+        <h2 id="delete-title">Delete account</h2>
+
+        <p>
+            Your account and profile will be deleted permanently.
+            Your nickname will become available to other users.
+        </p>
+
+        <div class="delete-password-field">
+
+            <label for="delete-account-password">
+                Current password
+            </label>
+
+            <input
+                id="delete-account-password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Enter your current password"
+                aria-describedby="delete-account-status"
+            >
+
+        </div>
+
+        <button id="delete-account-button"
+                type="button"
+                disabled>
+            Delete account
+        </button>
+
+        <p id="delete-account-status"
+           role="status"
+           aria-live="polite"></p>
+
+    </section>
+
+</main>
+
+<script src="../js/footer.js" defer></script>
+
+</body>
+</html>

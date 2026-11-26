@@ -1,0 +1,904 @@
+.specialists-page,
+.specialists-page * {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #ffffff;
+    color: #171717;
+    font-family: Arial, sans-serif;
+}
+
+.specialists-page {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 20px 48px;
+}
+
+.specialists-page [hidden] {
+    display: none !important;
+}
+
+/* Category banner. */
+
+.specialists-page .category-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    min-height: 190px;
+    padding: 24px 32px;
+    overflow: hidden;
+
+    border-radius: 28px;
+    background-color: #ffe18a;
+}
+
+.specialists-page .category-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.specialists-page .category-info h1 {
+    margin: 0 0 12px;
+    font-size: clamp(24px, 4vw, 38px);
+    line-height: 1.15;
+}
+
+.specialists-page .category-info p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.specialists-page .category-image {
+    display: block;
+    flex-shrink: 0;
+    width: 180px;
+    height: 160px;
+    object-fit: contain;
+}
+
+/* Filters. */
+
+.specialists-page .filters {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 24px 0 32px;
+}
+
+.specialists-page .filters label {
+    display: flex;
+    flex: 1 1 140px;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.specialists-page .filters .search-field {
+    flex: 2 1 240px;
+}
+
+.specialists-page .filters span {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.specialists-page .filters input,
+.specialists-page .filters select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 14px;
+
+    border: 1px solid #dddddd;
+    border-radius: 24px;
+    background-color: #ffffff;
+
+    color: #555555;
+    font: inherit;
+    font-size: 14px;
+}
+
+.specialists-page .filters input:disabled,
+.specialists-page .filters select:disabled {
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+/* Service cards. */
+
+.specialists-page .providers-section h2 {
+    margin: 0 0 10px;
+    font-size: 24px;
+}
+
+.specialists-page .demo-note {
+    margin: 0 0 20px;
+    color: #666666;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.specialists-page .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.specialists-page .service-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    min-width: 0;
+    padding: 24px;
+
+    border: 1px solid #cccccc;
+    border-radius: 24px;
+    background-color: #ffffff;
+}
+
+.specialists-page .provider-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.specialists-page .provider-avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background-color: #eee8ff;
+    color: #7045cf;
+
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.specialists-page .provider-info h3 {
+    margin: 0 0 6px;
+    font-size: 22px;
+}
+
+.specialists-page .provider-info p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.specialists-page .provider-location {
+    color: #777777;
+}
+
+.specialists-page .service-description {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.specialists-page .card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.specialists-page .service-price {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.specialists-page .service-price span {
+    color: #666666;
+    font-size: 12px;
+}
+
+.specialists-page .service-price strong {
+    font-size: 16px;
+}
+
+/* Profile links and buttons. */
+
+.specialists-page .view-profile-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    max-width: 100%;
+    min-height: 44px;
+    padding: 10px 18px;
+
+    border: none;
+    border-radius: 24px;
+    background-color: #f4ad32;
+    color: #171717;
+
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.specialists-page a.view-profile-button {
+    align-self: flex-start;
+    background-color: #ffe18a;
+}
+
+.specialists-page a.view-profile-button:hover {
+    background-color: #fbdb7f;
+}
+
+.specialists-page a.view-profile-button:focus-visible {
+    outline: 3px solid #171717;
+    outline-offset: 3px;
+}
+
+.specialists-page .view-profile-button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Tablets and smaller windows. */
+
+@media (max-width: 900px) {
+    .specialists-page {
+        padding: 20px 16px 40px;
+    }
+
+    .specialists-page .category-banner {
+        gap: 20px;
+        padding: 24px;
+    }
+
+    .specialists-page .category-image {
+        width: 140px;
+        height: 140px;
+    }
+
+    .specialists-page .filters {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .specialists-page .filters .search-field {
+        grid-column: 1 / -1;
+    }
+
+    .specialists-page .service-card {
+        padding: 18px;
+    }
+
+    .specialists-page .provider-info {
+        align-items: flex-start;
+    }
+
+    .specialists-page .provider-info > div:last-child {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Phones. */
+
+@media (max-width: 600px) {
+    .specialists-page {
+        padding: 16px 12px 32px;
+    }
+
+    .specialists-page .category-banner {
+        gap: 12px;
+        min-height: 150px;
+        padding: 20px 16px;
+        border-radius: 22px;
+    }
+
+    .specialists-page .category-info h1 {
+        font-size: 24px;
+        overflow-wrap: anywhere;
+    }
+
+    .specialists-page .category-info p {
+        font-size: 13px;
+    }
+
+    .specialists-page .category-image {
+        width: 90px;
+        height: 110px;
+    }
+
+    .specialists-page .filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin: 20px 0 28px;
+    }
+
+    .specialists-page .filters input,
+    .specialists-page .filters select {
+        font-size: 16px;
+    }
+
+    .specialists-page .services-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .specialists-page .service-card {
+        padding: 20px;
+    }
+
+    .specialists-page .providers-section h2 {
+        font-size: 22px;
+    }
+
+    .specialists-page .provider-info h3 {
+        font-size: 20px;
+    }
+
+    .specialists-page a.view-profile-button {
+        align-self: stretch;
+        width: 100%;
+    }
+}
+
+/* Narrow phones. */
+
+@media (max-width: 360px) {
+    .specialists-page .category-banner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .specialists-page .category-image {
+        align-self: flex-end;
+        width: 80px;
+        height: 80px;
+    }
+
+    .specialists-page .filters {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .specialists-page .provider-avatar {
+        width: 52px;
+        height: 52px;
+        font-size: 24px;
+    }
+
+    .specialists-page .card-bottom {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .specialists-page .view-profile-button {
+        width: 100%;
+    }
+}
+/* Compact service card: cover on the left, details on the right */
+#public-services-list .service-card.service-preview {
+    display: grid;
+    grid-template-columns: minmax(85px, 34%) minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+    padding: 16px;
+}
+
+#public-services-list .service-preview--no-photo.service-preview {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+#public-services-list .service-preview-cover {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+.service-preview-info {
+    display: grid;
+    justify-items: start;
+    gap: 8px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.service-preview-info h2,
+.service-preview-info p {
+    margin: 0;
+}
+
+.service-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 14px;
+    background: #7140c9;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.service-action:hover {
+    background: #5930a7;
+}
+
+/* Service details modal */
+#service-details {
+    box-sizing: border-box;
+    width: min(1080px, calc(100% - 40px));
+    max-height: 90%;
+    margin: auto;
+    padding: 54px 32px 32px;
+    overflow: auto;
+    border: 1px solid #eee4fb;
+    border-radius: 26px;
+    background: linear-gradient(135deg, #fff 25%, #faf6ff 100%);
+    color: #20143c;
+    box-shadow: 0 18px 65px rgb(76 37 130 / 22%);
+}
+
+#service-details::backdrop {
+    background: rgb(0 0 0 / 12%);
+}
+
+#service-details .detail-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    margin: 0;
+}
+
+#service-details .detail-close button {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #281641;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+#service-details .detail-close button:hover {
+    background: #efe5fb;
+}
+
+/* Photo gallery on the left, service information on the right */
+#service-details .detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    align-items: stretch;
+    gap: 32px;
+}
+
+#service-details #detail-photo {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: contain;
+    background: #f7f4fa;
+    border-radius: 16px;
+}
+
+#service-details #detail-thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 12px;
+}
+
+#service-details #detail-thumbs:empty {
+    display: none;
+}
+
+#service-details #detail-thumbs button {
+    width: clamp(60px, 22%, 96px);
+    padding: 2px;
+    border: 2px solid transparent;
+    border-radius: 14px;
+    background: transparent;
+    cursor: pointer;
+}
+
+#service-details #detail-thumbs button[aria-pressed="true"] {
+    border-color: #8453cb;
+}
+
+#service-details #detail-thumbs img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.2;
+    border-radius: 9px;
+    object-fit: cover;
+}
+
+/* Category, title and price */
+#service-details .detail-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    gap: 14px;
+    overflow-wrap: anywhere;
+}
+
+#service-details .detail-category {
+    padding: 5px 13px;
+    border-radius: 999px;
+    background: #ead9ff;
+    color: #58269a;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+#service-details #detail-title {
+    margin: 0;
+    font-size: clamp(25px, 3vw, 36px);
+    line-height: 1.12;
+}
+
+#service-details #detail-price {
+    align-self: flex-end;
+    margin: 0;
+    color: #6024a5;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+#service-details #detail-description {
+    overflow-wrap: anywhere;
+    margin: 0;
+    color: #392e48;
+    font-size: 16px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+#service-details #detail-city {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 4px 0 10px;
+    padding-top: 15px;
+    border-top: 1px solid #e8dbf5;
+    font-size: 15px;
+}
+
+/* Provider profile action */
+#service-details #detail-profile {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 50px;
+    margin-top: auto;
+    padding: 12px 20px;
+    border-radius: 15px;
+    background: #7131bf;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+#service-details #detail-profile:hover {
+    background: #6025a7;
+}
+
+#service-details :focus-visible {
+    outline: 3px solid #9368d1;
+    outline-offset: 3px;
+}
+
+/* Listings without photos */
+#service-details.without-photos {
+    max-width: 600px;
+}
+
+#service-details.without-photos .detail-layout {
+    grid-template-columns: 1fr;
+}
+
+/* Provider card below the service gallery */
+#service-details .detail-media {
+    min-width: 0;
+}
+
+#service-details .detail-provider {
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    margin-top: 18px;
+    padding: 12px 16px;
+    border: 1px solid #e8dbf7;
+    border-radius: 18px;
+    background: #f7f0fd;
+    color: #25163c;
+    text-decoration: none;
+}
+
+#service-details .detail-provider-avatar {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #e5d4f8;
+    color: #6434a3;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+#service-details #detail-provider-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#service-details .detail-provider [hidden] {
+    display: none;
+}
+
+#service-details .detail-provider-info {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#service-details #detail-provider-name {
+    font-size: 18px;
+    line-height: 1.2;
+}
+
+#service-details #detail-provider-subtitle {
+    color: #675676;
+    font-size: 14px;
+}
+
+#service-details .detail-provider-arrow {
+    color: #7131bf;
+    font-size: 30px;
+    line-height: 1;
+}
+
+#service-details.without-photos .detail-provider {
+    margin-top: 0;
+}
+
+/* Mobile layout */
+@media (max-width: 700px) {
+    #service-details {
+        width: calc(100% - 24px);
+        padding: 50px 18px 20px;
+        border-radius: 20px;
+    }
+
+    #service-details .detail-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    #service-details #detail-price {
+        align-self: flex-start;
+    }
+}
+/* Service details: gallery on the left, text on the right */
+#service-details .detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 44fr) minmax(0, 50fr);
+    align-items: stretch;
+    gap: 32px;
+}
+
+#service-details .detail-media {
+    min-width: 0;
+}
+
+/* Main service photo */
+#service-details #detail-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.46;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+/* Photo thumbnails */
+#service-details #detail-thumbs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+#service-details #detail-thumbs:empty {
+    display: none;
+}
+
+#service-details #detail-thumbs button {
+    flex: 0 1 22%;
+    max-width: 90px;
+    min-width: 0;
+    padding: 2px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background: transparent;
+    cursor: pointer;
+}
+
+#service-details #detail-thumbs button[aria-pressed="true"] {
+    border-color: #8453cb;
+}
+
+#service-details #detail-thumbs img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.3;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Provider card below the gallery */
+#service-details .detail-provider {
+    margin-top: 16px;
+}
+
+/* Single column for listings without photos and for phones */
+#service-details.without-photos .detail-layout {
+    grid-template-columns: 1fr;
+}
+
+@media (max-width: 700px) {
+    #service-details .detail-layout {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    #service-details #detail-photo {
+        max-height: 250px;
+    }
+}
+/* Compact cover in the services list */
+#public-services-list .service-card.service-preview {
+    display: grid;
+    grid-template-columns: clamp(110px, 35%, 180px) minmax(0, 1fr);
+    align-items: start;
+    gap: 18px;
+}
+
+#public-services-list .service-preview-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+#public-services-list .service-preview--no-photo.service-preview {
+    grid-template-columns: 1fr;
+}
+
+/* Two columns inside the service details dialog */
+#service-details .detail-layout,
+#service-details.without-photos .detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 46fr) minmax(0, 52fr);
+    grid-template-areas: "media info";
+    align-items: stretch;
+    gap: 32px;
+}
+
+#service-details .detail-media {
+    grid-area: media;
+    min-width: 0;
+}
+
+#service-details .detail-info {
+    grid-area: info;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    gap: 14px;
+}
+
+/* Main photo and thumbnails stay inside the left column */
+#service-details #detail-gallery {
+    width: 100%;
+    max-width: none;
+}
+
+#service-details #detail-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    aspect-ratio: 1.46;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+#service-details #detail-thumbs {
+    display: flex;
+    justify-content: flex-start;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+#service-details #detail-thumbs:empty {
+    display: none;
+}
+
+#service-details #detail-thumbs button {
+    flex: 0 1 22%;
+    max-width: 90px;
+    min-width: 0;
+    height: auto;
+}
+
+#service-details #detail-thumbs img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.3;
+    object-fit: cover;
+}
+
+/* Provider below the photos, profile action below the description */
+#service-details .detail-provider {
+    margin-top: 16px;
+}
+
+#service-details #detail-profile {
+    width: 100%;
+    margin-top: auto;
+}
+
+@media (max-width: 600px) {
+    #service-details .detail-layout,
+    #service-details.without-photos .detail-layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "media"
+            "info";
+        gap: 20px;
+    }
+}
+#service-details #detail-provider-nickname {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+#service-details #detail-provider-subtitle:empty {
+    display: none;
+}

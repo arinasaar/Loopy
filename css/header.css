@@ -1,0 +1,611 @@
+/* header settings */
+html {
+    scrollbar-gutter: auto;
+}
+
+body {
+    margin: 0;
+}
+.header,
+.header * {
+    box-sizing: border-box;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+    width: 100%;
+    margin: 0;
+    padding: 20px 24px;
+
+    background-color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+.header [hidden] {
+    display: none !important;
+}
+
+/* Loopy logo */
+
+.header .logo {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.header .logo img {
+    display: block;
+    width: 165px;
+    height: 50px;
+    object-fit: contain;
+}
+
+/* nav */
+
+.header .navigation {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 16px;
+    min-width: 0;
+}
+
+/* buttons */
+
+.header .nav-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    min-height: 44px;
+    margin: 0;
+    padding: 12px 24px;
+
+    border-radius: 30px;
+    color: #171717;
+
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 20px;
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition:
+        transform 0.2s ease,
+        filter 0.2s ease;
+}
+
+.header .services-button,
+.header .login-button {
+    background-color: #f4ad32;
+}
+
+.header .plus-button {
+    background-color: #8263e8;
+    color: #ffffff;
+}
+
+.header .nav-button:active {
+    transform: scale(0.98);
+}
+
+/* search */
+
+.header .search-form {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1 1 200px;
+
+    width: auto;
+    min-width: 80px;
+    max-width: 350px;
+    height: 46px;
+    margin: 0 auto;
+    padding: 4px 8px 4px 18px;
+
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background-color: #eeeeee;
+}
+
+.header .search-form input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    color: #222222;
+    font: inherit;
+    font-size: 14px;
+}
+
+.header .search-form input::placeholder {
+    color: #777777;
+}
+
+.header .search-form button {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: #333333;
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.header .search-form button svg {
+    display: block;
+}
+
+.header .search-form:focus-within {
+    border-color: #7045cf;
+}
+
+/* profile icon */
+
+.header .profile-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+
+    border-radius: 50%;
+    color: #292929;
+    text-decoration: none;
+
+    transition: transform 0.2s ease;
+}
+
+
+
+.header a:focus-visible,
+.header .search-form button:focus-visible {
+    outline: 2px solid #7045cf;
+    outline-offset: 4px;
+}
+
+
+@media (hover: hover) {
+    .header .nav-button:hover {
+        transform: scale(1.05);
+        filter: brightness(0.9);
+    }
+
+    .header .profile-button:hover {
+        transform: scale(1.05);
+    }
+
+    .header .search-form button:hover {
+        transform: scale(1.05);
+        background-color: #dddddd;
+    }
+}
+
+
+/* Tablets and small windows */
+@media (min-width: 769px) and (max-width: 1000px) {
+    .header {
+        flex-direction: column;
+        gap: 16px;
+        padding: 16px;
+    }
+
+    .header .logo img {
+        width: 135px;
+        height: 44px;
+    }
+
+    .header .navigation {
+        flex: none;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+        gap: 10px;
+    }
+
+    .header .nav-button {
+        padding: 12px 14px;
+        font-size: 14px;
+    }
+
+    .header .search-form {
+        order: 1;
+        flex: 0 0 100%;
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        margin: 0;
+    }
+}
+
+
+.header .register-button {
+    background-color: #eee8ff;
+    color: #7045cf;
+}
+
+.header .account-search-results {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    z-index: 1100;
+
+
+
+    padding: 6px;
+    border: 1px solid #dddddd;
+    border-radius: 18px;
+    background-color: #ffffff;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+}
+
+.header .account-search-result {
+    align-items: center;
+    border-radius: 12px;
+
+    color: #171717;
+    text-decoration: none;
+}
+
+.header .account-search-result:hover,
+.header .account-search-result:focus-visible {
+    background-color: #eee8ff;
+}
+
+.header .search-avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 40px;
+    height: 40px;
+    overflow: hidden;
+
+    border-radius: 50%;
+    background-color: #eeeeee;
+}
+
+.header .search-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.header .account-search-result > span:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+
+.header .account-search-result small {
+    margin-top: 4px;
+    color: #666666;
+    font-size: 12px;
+}
+
+.header .account-search-results p {
+    margin: 0;
+    padding: 12px;
+    color: #666666;
+    font-size: 14px;
+}
+.header .header-account-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 8px;
+    width: 224px;
+    height: 44px;
+}
+
+.header .header-account-actions > a,
+.header .header-account-actions > button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+    width: 100%;
+    height: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 8px;
+    border: none;
+}
+
+.header .profile-button svg {
+    display: block;
+    width: 34px;
+    height: 34px;
+}
+
+@media (max-width: 600px) {
+    .header .header-account-actions {
+        width: 100%;
+    }
+}
+.header #logout-button {
+    background: #eeeeee;
+    color: #292929;
+    border: none;
+    border-radius: 30px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+
+.header .header-avatar {
+    display: block;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.header .notifications {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.header .notifications-button {
+    position: relative;
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+    background: #eee8ff;
+    color: #292929;
+    cursor: pointer;
+}
+
+.header .notifications-button:hover {
+    background: #e2d7ff;
+}
+
+.header .notifications-button:focus-visible {
+    outline: 2px solid #7045cf;
+    outline-offset: 4px;
+}
+
+.header .notifications-badge {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+
+    display: grid;
+    place-items: center;
+
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+
+    border-radius: 999px;
+    background: #8263e8;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.header .notifications-panel {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    z-index: 1200;
+
+    width: 340px;
+    max-width: calc(100vw - 24px);
+    max-height: 400px;
+    overflow-y: auto;
+
+    padding: 20px;
+    border: 1px solid #eee8ff;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 8px 30px rgb(0 0 0 / 12%);
+}
+
+.header .notifications-panel h2 {
+    margin: 0 0 16px;
+    color: #171717;
+    font-size: 20px;
+}
+
+.header .notifications-empty {
+    margin: 0;
+    padding: 16px 0;
+    color: #777777;
+    font-size: 14px;
+}
+
+
+.header .search-form #account-search-results:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
+    gap: 4px;
+    box-sizing: border-box;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+}
+
+.header #account-search-results > .account-search-result {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 8px 12px;
+    text-align: left;
+    white-space: normal;
+}
+
+.header #account-search-results .account-search-result strong,
+.header #account-search-results .account-search-result small {
+    display: block;
+    overflow-wrap: anywhere;
+}
+.header #notifications-list {
+    display: grid;
+    gap: 8px;
+}
+
+.header .chat-notification-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border: 1px solid #e7dff5;
+    border-radius: 12px;
+    background: #faf8ff;
+    color: #231c30;
+    text-decoration: none;
+}
+
+.header .chat-notification-card:hover,
+.header .chat-notification-card:focus-visible {
+    background: #f0eaff;
+    border-color: #c6acec;
+}
+
+.header .chat-notification-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #e9ddff;
+}
+
+.header .chat-notification-details {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+}
+
+.header .chat-notification-preview {
+    overflow: hidden;
+    color: #645b70;
+    font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.header .chat-notification-icon {
+    overflow: hidden;
+}
+
+.header .chat-notification-icon img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+/* Mobile header uses its own available width. */
+#header {
+    width: 100%;
+    max-width: 100vw;
+    min-width: 0;
+    box-sizing: border-box;
+    container: loopy-header / inline-size;
+}
+
+@container loopy-header (max-width: 768px) {
+    #header .header {
+        position: relative;
+        display: grid;
+        justify-content: start;
+        grid-template-columns: max-content max-content minmax(0, 88px) max-content minmax(0, 1fr);
+        grid-template-areas: "logo logo logo logo logo" "services plus search account .";
+        align-items: center;
+        gap: 6px 3px;
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        padding: 8px;
+        margin: 0;
+        --icon-size: 30px;
+    }
+    #header .header .logo { grid-area: logo; justify-self: start; min-width: 0; max-width: 100%; }
+    #header .header .logo img { width: 100px; max-width: 100%; height: auto; }
+    #header .header .navigation { display: contents; }
+    #header .header .nav-button {
+        flex: none;
+        box-sizing: border-box;
+        width: auto;
+        min-width: 0;
+        min-height: 0;
+        height: 30px;
+        margin: 0;
+        padding: 0 7px;
+        font: 700 12px/1 Arial, sans-serif;
+    }
+    #header .header #header-notifications { grid-area: 1 / 1 / 2 / -1; position: static; justify-self: end; margin-right: 58px; }
+    #header .header #notifications-button { position: relative; inset: auto; width: 30px; height: 30px; }
+    #header .header #notifications-button svg { width: 21px; height: 21px; }
+    #header .header #logout-button, #header .header #header-register-button {
+        grid-area: 1 / 1 / 2 / -1;
+        position: static;
+        width: 55px;
+        justify-self: end;
+    }
+    #header .header .services-button { grid-area: services; }
+    #header .header #plus-button { grid-area: plus; }
+    #header .header #profile-button, #header .header #account-button { grid-area: account; justify-self: end; }
+    #header .header #header-message { grid-column: 1 / -1; margin: 0; }
+    #header .header .search-form {
+        position: static;
+        grid-area: search;
+        justify-self: start;
+        width: 100%;
+        max-width: 88px;
+        min-width: 0;
+        height: 30px;
+        margin: 0;
+        padding: 0 2px;
+    }
+    #header .header .search-form input {
+        width: 0; min-width: 0; flex: 1; padding: 0; font-size: 16px;
+    }
+    #header .header .search-form input::placeholder { color: transparent; }
+    #header .header .search-form button { width: 20px; height: 20px; padding: 0; }
+    #header .header .search-form button svg { width: 14px; height: 14px; }
+    #header .header #profile-button, #header .header #header-avatar,
+    #header .header #profile-button svg { width: var(--icon-size); height: var(--icon-size); }
+    #header .header #account-search-results { inset: 100% 8px auto; }
+    #header .header .notifications-panel { inset: 40px 8px auto; width: auto; max-width: none; }
+}

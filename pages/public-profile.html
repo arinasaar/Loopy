@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Public profile — Loopy</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/public-profile.css">
+    <link rel="stylesheet" href="../css/reviews.css">
+</head>
+<body>
+<div id="header"></div>
+
+<main class="public-profile">
+    <p id="profile-status" class="status" role="status">
+        Loading profile…
+    </p>
+
+    <div id="profile-content" hidden>
+        <section class="profile-intro" aria-label="Personal information">
+            <div class="avatar">
+                <img id="public-avatar" alt="Profile photo" hidden>
+                <span id="public-avatar-placeholder" aria-hidden="true">♙</span>
+            </div>
+
+            <div class="personal-fields">
+                <h1 id="public-name"></h1>
+                <p id="public-nickname" class="public-nickname" hidden></p>
+                <p id="public-service" class="public-service"></p>
+                <p id="public-location" class="public-location"></p>
+            </div>
+            <div class="profile-actions">
+                <a id="public-chat-link" class="public-chat-link" hidden>
+                    Send message
+                    <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </section>
+
+        <div class="overview-layout">
+            <div class="overview-text">
+                <section class="profile-section">
+                    <h2>About me</h2>
+                    <p id="public-description" class="public-description"></p>
+                </section>
+
+                <section id="public-skills-section" class="profile-section" hidden>
+                    <h2>What can I help with</h2>
+                    <div id="public-skills" class="chips"></div>
+                </section>
+            </div>
+
+            <aside class="booking-card">
+                <h2>Let’s make your<br>home shine</h2>
+                <p>Choose an available time below</p>
+                <a href="#registration" class="yellow-button">Choose a time</a>
+            </aside>
+        </div>
+
+        <section
+            id="public-photos-section"
+            class="profile-section work-section"
+            hidden
+        >
+            <h2>My work</h2>
+            <div id="public-gallery" class="public-gallery"></div>
+        </section>
+
+        <div class="schedule-layout">
+            <section class="calendar-section" aria-labelledby="calendar-title">
+                <h2 id="calendar-title">Calendar</h2>
+
+                <div class="calendar-card">
+                    <div class="calendar-toolbar">
+                        <button
+                            id="previous-week"
+                            type="button"
+                            aria-label="Previous week"
+                        >‹</button>
+
+                        <strong id="week-label"></strong>
+
+                        <button
+                            id="next-week"
+                            type="button"
+                            aria-label="Next week"
+                        >›</button>
+                    </div>
+
+                    <p id="calendar-timezone" class="hint"></p>
+
+                    <div class="calendar-scroll">
+                        <div
+                            id="public-calendar"
+                            class="calendar"
+                            aria-label="Available appointment times"
+                        ></div>
+                    </div>
+
+                    <div class="calendar-legend">
+                        <span class="legend-square" aria-hidden="true"></span>
+                        Available time
+                    </div>
+
+                    <p id="calendar-status" class="hint" role="status"></p>
+                </div>
+            </section>
+
+            <section
+                id="registration"
+                class="registration-section"
+                aria-labelledby="registration-title"
+            >
+                <h2 id="registration-title">Message this provider</h2>
+
+                <div class="registration-card">
+                    <div class="selected-row">
+                        <span>Selected time:</span>
+                        <strong
+                            id="selected-time"
+                            role="status"
+                            aria-live="polite"
+                        >Not selected</strong>
+                    </div>
+
+                    <label for="booking-message">Message:</label>
+                    <textarea
+                        id="booking-message"
+                        rows="6"
+                        maxlength="1000"
+                        placeholder="Ask about the service or a suitable time"
+                    ></textarea>
+
+                    <p class="hint">
+                        Selecting a time does not reserve it.
+                    </p>
+
+                    <button
+                        class="yellow-button register-button"
+                        id="send-message-button"
+                        type="button"
+                        disabled
+                    >Send message</button>
+
+                    <p
+                        id="message-status"
+                        class="hint"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+                </div>
+            </section>
+        </div>
+
+        <section id="profile-reviews" class="loopy-reviews" data-view="public" aria-labelledby="reviews-title">
+            <div class="review-heading">
+                <h2 id="reviews-title">Reviews</h2>
+                <button id="review-open" class="review-primary" type="button" aria-expanded="false" aria-controls="review-form" hidden>Add your review</button>
+            </div>
+            <p id="review-summary" role="status">Loading reviews…</p>
+            <a id="review-login" href="login.html" hidden>Log in to write a review</a>
+            <form id="review-form" hidden>
+                <fieldset>
+                    <legend>Your rating</legend>
+                    <div class="review-stars">
+                        <label><input type="radio" name="rating" value="1" aria-label="1 star" required><span aria-hidden="true"></span></label>
+                        <label><input type="radio" name="rating" value="2" aria-label="2 stars" required><span aria-hidden="true"></span></label>
+                        <label><input type="radio" name="rating" value="3" aria-label="3 stars" required><span aria-hidden="true"></span></label>
+                        <label><input type="radio" name="rating" value="4" aria-label="4 stars" required><span aria-hidden="true"></span></label>
+                        <label><input type="radio" name="rating" value="5" aria-label="5 stars" required><span aria-hidden="true"></span></label>
+                    </div>
+                    <label for="review-text">Your review</label>
+                    <textarea id="review-text" name="text" rows="3" maxlength="1000" required></textarea>
+                    <div class="review-actions">
+                        <button class="review-primary" type="submit">Save review</button>
+                        <button id="review-cancel" type="button">Cancel</button>
+                    </div>
+                </fieldset>
+            </form>
+            <p class="review-notice" id="review-feedback" role="status"></p>
+            <ul id="review-list" aria-label="Received reviews"></ul>
+        </section>
+    </div>
+</main>
+
+<script type="module" src="../js/header.js"></script>
+<script type="module" src="../js/public-profile.js"></script>
+<script type="module" src="../js/reviews.js"></script>
+<script src="../js/footer.js" defer></script>
+<script type="module" src="../js/unpublished-profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,762 @@
+html {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    background: #fff;
+    color: #292929;
+    font-family: "DM Sans", Arial, sans-serif;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+body > main {
+    flex-grow: 1;
+}
+
+.public-profile,
+.public-profile * {
+    box-sizing: border-box;
+}
+
+.public-profile {
+    --yellow: #ffae25;
+    --light-yellow: #ffe18a;
+
+    width: calc(100% - 40px);
+    max-width: 1050px;
+    margin: 24px auto 60px;
+}
+
+.public-profile [hidden] {
+    display: none !important;
+}
+
+.public-profile button,
+.public-profile textarea {
+    font: inherit;
+}
+
+.public-profile button {
+    cursor: pointer;
+}
+
+.public-profile button:disabled {
+    cursor: default;
+    opacity: 0.55;
+}
+
+.public-profile a:focus-visible,
+.public-profile button:focus-visible,
+.public-profile textarea:focus-visible {
+    outline: 3px solid #865dff;
+    outline-offset: 4px;
+}
+
+.public-profile h2 {
+    margin: 0 0 16px;
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.public-profile .status {
+    padding: 16px;
+    border-radius: 16px;
+    background: #fff8e8;
+    line-height: 1.5;
+}
+
+.public-profile #profile-status.unpublished-card:not([hidden]) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 4px 20px;
+    padding: 24px;
+    border: 1px solid #e9e2f6;
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 0 6px 28px rgb(105 72 165 / 9%);
+    color: #686474;
+}
+
+.public-profile .unpublished-card::before {
+    content: attr(data-initial);
+    grid-column: 1;
+    grid-row: 1 / 3;
+    align-self: center;
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #f0ebfc;
+    color: #6342ac;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.public-profile .unpublished-card::after {
+    content: attr(data-name);
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    color: #292929;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+
+.public-profile .profile-intro {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+
+    padding: 22px 28px;
+    border-radius: 34px;
+    background: var(--light-yellow);
+}
+
+.public-profile .avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 140px;
+    height: 140px;
+    overflow: hidden;
+
+    border: 5px solid #fff;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.public-profile .avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.public-profile .avatar span {
+    color: #bd8525;
+    font-size: 60px;
+}
+
+.public-profile .personal-fields {
+    min-width: 0;
+}
+
+.public-profile #public-name {
+    margin: 0;
+    font-size: clamp(25px, 4vw, 40px);
+    font-weight: 600;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.public-profile .public-nickname {
+    margin: 5px 0 8px;
+    color: #735c2e;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.public-profile .public-service {
+    margin: 7px 0;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.public-profile .public-location {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    margin: 6px 0 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+
+.public-profile .overview-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(230px, 1fr);
+    align-items: start;
+    gap: 36px;
+    margin-top: 30px;
+}
+
+.public-profile .overview-text,
+.public-profile .profile-section {
+    min-width: 0;
+}
+
+.public-profile .profile-section + .profile-section {
+    margin-top: 26px;
+}
+
+.public-profile .public-description {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.public-profile .booking-card {
+    padding: 26px 22px;
+    border: 1px solid #ddd;
+    border-radius: 45px;
+    text-align: center;
+}
+
+.public-profile .booking-card h2 {
+    font-size: 23px;
+}
+
+.public-profile .booking-card p {
+    margin: 12px 0 20px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.public-profile .yellow-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 42px;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 24px;
+    background: var(--yellow);
+
+    color: #292929;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+
+.public-profile .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.public-profile .chip {
+    max-width: 100%;
+    padding: 10px 23px;
+    border: 1px solid #dedede;
+    border-radius: 24px;
+    background: #fff;
+
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.public-profile .work-section {
+    margin-top: 32px;
+}
+
+.public-profile .public-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.public-profile .public-gallery img {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 4 / 3;
+    border-radius: 22px;
+    object-fit: cover;
+}
+
+
+.public-profile .schedule-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(230px, 1fr);
+    align-items: start;
+    gap: 36px;
+    margin-top: 38px;
+}
+
+.public-profile .calendar-section,
+.public-profile .registration-section {
+    min-width: 0;
+}
+
+.public-profile .calendar-card {
+    padding: 18px;
+    border: 1px solid #eee;
+    border-radius: 18px;
+}
+
+.public-profile .calendar-toolbar {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) 32px;
+    align-items: center;
+    gap: 8px;
+}
+
+.public-profile .calendar-toolbar button {
+    min-height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 10px;
+    background: #fff8e8;
+    color: #805d17;
+    font-size: 25px;
+}
+
+.public-profile .calendar-toolbar strong {
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.public-profile .hint {
+    margin: 12px 0;
+    color: #858585;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.public-profile .calendar-scroll {
+    margin-top: 16px;
+    overflow-x: auto;
+}
+
+.public-profile .calendar {
+    display: grid;
+    grid-template-columns: 36px repeat(7, minmax(0, 1fr));
+    gap: 4px;
+    min-width: 330px;
+}
+
+.public-profile .calendar-day {
+    padding: 5px 0 10px;
+    color: #89909a;
+    text-align: center;
+    font-size: 10px;
+}
+
+.public-profile .calendar-day strong {
+    display: block;
+    margin-top: 4px;
+    color: #454545;
+    font-size: 12px;
+}
+
+.public-profile .calendar-hour {
+    padding-top: 10px;
+    color: #8d94a0;
+    font-size: 10px;
+}
+
+.public-profile .calendar-slot {
+    min-width: 0;
+    min-height: 36px;
+    padding: 2px;
+    border: none;
+    border-radius: 3px;
+    background: #eff2f5;
+    color: #805d17;
+    font-size: 9px;
+}
+
+.public-profile .calendar-slot:disabled {
+    opacity: 1;
+}
+
+.public-profile .calendar-slot.available {
+    background: #ffe8a6;
+}
+
+.public-profile .calendar-slot.available:hover {
+    background: #ffd579;
+}
+
+.public-profile .calendar-slot[aria-pressed="true"] {
+    background: var(--yellow);
+    box-shadow: inset 0 0 0 2px #a86a00;
+}
+
+.public-profile .calendar-legend {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 12px;
+    border-radius: 6px;
+    background: #fff8e8;
+    color: #806b47;
+    font-size: 11px;
+}
+
+.public-profile .legend-square {
+    width: 13px;
+    height: 13px;
+    border: 1px solid #ffae25;
+    background: #ffe8a6;
+}
+
+
+.public-profile .registration-section {
+    scroll-margin-top: 100px;
+}
+
+.public-profile .registration-card {
+    padding-top: 8px;
+}
+
+.public-profile .selected-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+.public-profile .selected-row strong {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.public-profile .registration-card label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.public-profile .registration-card textarea {
+    display: block;
+    width: 100%;
+    min-height: 180px;
+    padding: 16px;
+    border: 1px solid #e2e2e2;
+    border-radius: 22px;
+    background: #fff;
+    font-size: 14px;
+    line-height: 1.5;
+    resize: vertical;
+}
+
+.public-profile .register-button {
+    display: flex;
+    margin: 20px auto 0;
+}
+
+
+.public-profile .reviews-section {
+    margin-top: 38px;
+}
+
+.public-profile .reviews-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+}
+
+.public-profile .reviews-heading h2 {
+    margin: 0;
+}
+
+.public-profile .review-button {
+    min-height: 36px;
+    padding: 8px 18px;
+    border: none;
+    border-radius: 22px;
+    background: var(--yellow);
+    color: #292929;
+    font-size: 12px;
+}
+
+.public-profile .empty-state {
+    margin-top: 18px;
+    padding: 22px;
+    border: 1px solid #e5e5e5;
+    border-radius: 20px;
+    color: #777;
+    font-size: 14px;
+}
+
+
+@media (max-width: 700px) {
+    .public-profile {
+        width: calc(100% - 28px);
+        margin-top: 16px;
+    }
+
+    .public-profile .profile-intro {
+        gap: 16px;
+        padding: 18px;
+       border-radius: 55px;
+    }
+
+    .public-profile .avatar {
+        width: 95px;
+        height: 95px;
+        border-width: 3px;
+    }
+
+    .public-profile .public-service {
+        font-size: 14px;
+    }
+
+    .public-profile .public-nickname,
+    .public-profile .public-location {
+        font-size: 13px;
+    }
+
+    .public-profile .overview-layout,
+    .public-profile .schedule-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .public-profile .booking-card {
+        padding: 22px;
+        border-radius: 28px;
+    }
+
+    .public-profile .public-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .public-profile .registration-card textarea {
+        min-height: 140px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 380px) {
+    .public-profile .profile-intro {
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .public-profile .avatar {
+        width: 72px;
+        height: 72px;
+    }
+
+    .public-profile #public-name {
+        font-size: 23px;
+    }
+
+    .public-profile .public-gallery {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .public-profile .calendar-card {
+        padding: 12px;
+    }
+}
+/* Avatar, profile details and chat action */
+.public-profile #profile-status.unpublished-card:not([hidden]) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 24px;
+    padding: 28px;
+}
+
+.public-profile .profile-chat-link {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 10px 28px;
+    border-radius: 999px;
+    background: var(--yellow);
+    color: #292929;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.public-profile .profile-chat-link:hover {
+    background: #ffa315;
+}
+
+/* Place the chat action below the profile details on phones */
+@media (max-width: 600px) {
+    .public-profile #profile-status.unpublished-card:not([hidden]) {
+        grid-template-columns: auto minmax(0, 1fr);
+        padding: 20px;
+        column-gap: 16px;
+    }
+
+    .public-profile .profile-chat-link {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        margin-top: 12px;
+    }
+}
+/* Published profile cards */
+#profile-content {
+    --card-border: #e9e2f6;
+    --card-shadow: 0 4px 24px rgb(105 72 165 / 8%);
+}
+
+#profile-content .profile-intro,
+#profile-content .profile-section,
+#profile-content .booking-card,
+#profile-content .calendar-section,
+#profile-content .registration-section {
+    padding: 24px 28px;
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: var(--card-shadow);
+}
+
+/* Profile header */
+#profile-content .profile-intro {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 26px;
+    padding: 30px;
+}
+
+#profile-content .avatar {
+    width: 120px;
+    height: 120px;
+    border: 0;
+    background: #f0ebfc;
+}
+
+#profile-content .avatar span {
+    color: #7351c7;
+}
+
+#profile-content #public-name {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+#profile-content .public-nickname {
+    margin: 4px 0 12px;
+    color: #625970;
+}
+
+#profile-content .public-service:not(:empty),
+#profile-content .public-location:not(:empty) {
+    display: inline-flex;
+    align-items: center;
+    margin: 3px 6px 3px 0;
+    padding: 7px 14px;
+    border: 1px solid #ded7eb;
+    border-radius: 14px;
+    font-size: 14px;
+}
+
+/* Direct message action */
+#profile-content .profile-actions {
+    padding-left: 24px;
+    border-left: 1px solid var(--card-border);
+}
+
+#profile-content .profile-actions:has([hidden]) {
+    display: none;
+}
+
+#profile-content .public-chat-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    min-height: 46px;
+    min-width: 190px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: #f6ae30;
+    color: #202020;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#profile-content .public-chat-link:hover {
+    background: #ffa71a;
+}
+
+/* Profile details */
+#profile-content .overview-layout,
+#profile-content .schedule-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+#profile-content .profile-section + .profile-section,
+#profile-content .work-section,
+#profile-content .reviews-section {
+    margin-top: 20px;
+}
+
+#profile-content h2 {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+#profile-content .chip {
+    border: 0;
+    background: #f6ae30;
+    font-weight: 600;
+}
+
+#profile-content .calendar-card {
+    padding: 0;
+    border: 0;
+}
+
+#profile-content .calendar-toolbar button,
+#profile-content .calendar-slot.available {
+    background: #f0ebfc;
+}
+
+#profile-content .calendar-slot.available[aria-pressed="true"] {
+    background: #d9cafa;
+    box-shadow: inset 0 0 0 2px #8263e8;
+}
+
+/* Mobile layout */
+@media (max-width: 700px) {
+    #profile-content .profile-intro {
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 16px;
+        padding: 20px;
+    }
+
+    #profile-content .avatar {
+        width: 78px;
+        height: 78px;
+    }
+
+    #profile-content .profile-actions {
+        grid-column: 1 / -1;
+        padding: 0;
+        border: 0;
+    }
+
+    #profile-content .public-chat-link {
+        width: 100%;
+    }
+
+    #profile-content .overview-layout,
+    #profile-content .schedule-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

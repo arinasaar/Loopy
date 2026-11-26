@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in — Loopy</title>
+
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/login.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script type="module" src="../js/header.js"></script>
+    <script type="module" src="../js/login.js"></script>
+</head>
+<body>
+
+<div id="header"></div>
+
+<main class="login-page">
+
+    <div class="login-visual">
+        <img src="../images/login-person.png" alt="Loopy helper">
+    </div>
+
+    <section class="login-card" aria-labelledby="login-title">
+        <h1 id="login-title">Welcome back!</h1>
+
+        <form id="login-form">
+            <label for="email">Email address</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                autocomplete="username"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="button" id="reset-password-button" disabled>
+    Forgot password?
+</button>
+
+            <p id="login-message" role="status" aria-live="polite"></p>
+
+            <button type="submit" id="login-button" disabled>
+                Loading…
+            </button>
+        </form>
+
+        <p class="register-link">
+            If you don't have an account,
+            <a href="register.html">create one.</a>
+        </p>
+    </section>
+
+</main>
+
+<script src="../js/footer.js" defer></script>
+
+</body>
+</html>

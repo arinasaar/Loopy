@@ -1,0 +1,80 @@
+:root {
+    color-scheme: light;
+    font: 100%/1.6 system-ui, sans-serif;
+    color: #262420;
+    background: #fff;
+}
+
+body {
+    margin: 0;
+}
+
+.privacy-policy {
+    max-width: 48rem;
+    margin: auto;
+    padding: 2rem clamp(1rem, 5vw, 3rem) 5rem;
+}
+
+.privacy-policy :is(h1, h2, h3) {
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+.privacy-policy h1 {
+    font-size: clamp(2.25rem, 7vw, 3.5rem);
+    margin: 1rem 0 .5rem;
+}
+
+.privacy-policy h2 {
+    margin: 2.3rem 0 .5rem;
+    font-size: 1.5rem;
+}
+
+.privacy-policy h3 {
+    margin: 1.5rem 0 .3rem;
+    font-size: 1.12rem;
+}
+
+.privacy-policy a {
+    color: #53339b;
+    text-underline-offset: .16em;
+    overflow-wrap: anywhere;
+}
+
+.privacy-policy a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+.privacy-policy nav ul {
+    padding-left: 1.25rem;
+}
+
+.privacy-policy li {
+    margin: .38rem 0;
+}
+
+.privacy-policy address {
+    font-style: normal;
+}
+
+.privacy-policy .version {
+    color: #655f55;
+}
+
+@media print {
+    .privacy-policy {
+        max-width: none;
+        padding: 0;
+    }
+
+    .privacy-policy nav,
+    .privacy-policy .home,
+    .site-footer {
+        display: none;
+    }
+
+    .privacy-policy :is(h2, h3) {
+        break-after: avoid;
+    }
+}

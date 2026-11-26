@@ -1,0 +1,21 @@
+
+{
+  "name": "loopy-plus-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Loopy Plus subscription server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.9",
+    "express": "^5.3.0",
+    "firebase-admin": "^14.5.0",
+    "stripe": "^23.1.0"
+  }
+}

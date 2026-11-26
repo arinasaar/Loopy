@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loopy</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/header.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+</head>
+<body>
+
+<div id="header"></div>
+<script type="module" src="./js/header.js"></script>
+
+<section class="hero">
+    <div class="hero-text">
+        <h1>Find your expert.<br>Book your time.</h1>
+
+        <p>
+            Beauty, home repairs or tutoring —
+            find a professional and book a time
+            that works for you.
+        </p>
+    </div>
+
+    <div class="hero-picture">
+        <img src="images/specialists.png" alt="Loopy specialists">
+    </div>
+</section>
+
+<!-- ABOUT LOOPY -->
+
+<section class="about" id="about">
+    <div class="about-text">
+        <h2>About Loopy</h2>
+
+        <p>
+            Loopy connects people who need a helping hand
+            with people who have skills to share.
+            From tutoring to cleaning, you can find services,
+            offer your own and connect directly.
+        </p>
+
+        <p>
+            We believe everyone has something valuable to offer.
+            Together, we make everyday help easier to find.
+        </p>
+
+        <a href="pages/register.html" class="about-button">
+            Join us
+        </a>
+    </div>
+
+    <div class="about-picture">
+        <img src="images/house.png" alt="Loopy community">
+    </div>
+</section>
+
+<!-- WHY CHOOSE LOOPY -->
+
+<section class="why">
+    <h2>Why choose Loopy?</h2>
+
+    <div class="why-items">
+        <div class="why-item">
+            <div class="why-icon">
+                <img src="images/search-icon.svg" alt="Search">
+            </div>
+            <h3>Find what you need</h3>
+            <p>Explore services from tutoring to cleaning, all in one place.</p>
+        </div>
+
+        <div class="why-item">
+            <div class="why-icon">
+                <img src="images/chat-icon.svg" alt="Chat">
+            </div>
+            <h3>Connect directly</h3>
+            <p>Chat with service providers and discuss the details.</p>
+        </div>
+
+        <div class="why-item">
+            <div class="why-icon">
+                <img src="images/skills-icon.svg" alt="Share skills">
+            </div>
+            <h3>Share your skills</h3>
+            <p>Offer your services and reach people who need your help.</p>
+        </div>
+    </div>
+</section>
+
+<!-- COMMUNITY REVIEWS -->
+
+<loopy-reviews aria-label="Community reviews">
+    <p role="status">Loading community reviews…</p>
+</loopy-reviews>
+<script type="module" src="./js/community-reviews.js"></script>
+
+<!-- PRICING -->
+
+<section class="pricing">
+    <h2>Small price. Bigger possibilities.</h2>
+
+    <p class="pricing-subtitle">
+        Start for free or unlock more with Loopy Plus.
+    </p>
+
+    <div class="pricing-cards">
+        <div class="pricing-card">
+            <h3>Loopy Free</h3>
+
+            <div class="price">
+                €0 <span>/ month</span>
+            </div>
+
+            <ul>
+                <li>Find and explore services</li>
+                <li>Chat with service providers</li>
+                <li>Create your profile</li>
+            </ul>
+
+            <a href="pages/register.html" class="pricing-button">
+                Get started
+            </a>
+        </div>
+
+        <div class="pricing-card plus-card">
+            <h3>Loopy Plus ✧</h3>
+
+            <div class="price">
+                €4.79 <span>/ month</span>
+            </div>
+
+            <ul>
+                <li>Everything in Loopy Free</li>
+                <li>Highlight your profile</li>
+                <li>A discount on every sixth booking</li>
+                <li>Priority support</li>
+            </ul>
+
+            <a href="pages/plus.html" class="pricing-button plus-button">
+                Get Loopy Plus
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ SECTION -->
+
+<section class="faq">
+    <div class="faq-picture">
+        <img src="images/faq-hand.png" alt="Loopy FAQ">
+    </div>
+
+    <div class="faq-text">
+        <h2>Got questions?</h2>
+
+        <p>
+            Find answers about accounts,<br>
+            bookings and Loopy Plus.
+        </p>
+
+        <a href="pages/faq.html" class="faq-button">
+            View FAQ <span aria-hidden="true">→</span>
+        </a>
+    </div>
+</section>
+
+<script src="./js/footer.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — Loopy</title>
+
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/register.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="header"></div>
+<script type="module" src="../js/header.js"></script>
+
+<main class="register-page">
+
+    <div class="register-visual">
+        <img src="../images/register-person.png" alt="Loopy helper">
+    </div>
+
+    <div class="register-content">
+        <h1>Create account</h1>
+
+        <form id="register-form">
+            <label for="full-name">Full name</label>
+            <input
+                type="text"
+                id="full-name"
+                placeholder="Enter your name"
+                autocomplete="name"
+                required
+            >
+
+            <label for="nickname">Nickname</label>
+            <input
+                type="text"
+                id="nickname"
+                name="nickname"
+                placeholder="Choose a unique nickname"
+                autocomplete="username"
+                minlength="3"
+                maxlength="20"
+                pattern="[A-Za-z0-9_]{3,20}"
+                title="Use 3–20 letters, numbers or underscores."
+                required
+            >
+
+            <label for="email">Email address</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                autocomplete="email"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                autocomplete="new-password"
+                minlength="8"
+                required
+            >
+
+            <label for="confirm-password">Repeat password</label>
+            <input
+                type="password"
+                id="confirm-password"
+                placeholder="Repeat your password"
+                autocomplete="new-password"
+                minlength="8"
+                required
+            >
+
+            <button type="submit" id="register-button">
+                Create
+            </button>
+        </form>
+
+        <button id="resend-verification-button" type="button" hidden>
+    Resend verification email
+</button>
+
+        <p id="register-message" role="status"></p>
+
+        <p class="login-link">
+            If you already have an account,
+            <a href="login.html">Log in.</a>
+        </p>
+    </div>
+
+</main>
+
+<script type="module" src="../js/register.js"></script>
+<script src="../js/footer.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Chats · Loopy</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/chat.css">
+
+    <script type="module" src="../js/header.js"></script>
+    <script type="module" src="../js/chat.js"></script>
+</head>
+<body>
+
+<div id="header"></div>
+
+<main class="chat-page">
+    <nav class="chat-account-nav" aria-label="Account">
+        <a href="profile.html">Profile</a>
+        <a href="chat.html" aria-current="page">Chats</a>
+        <a href="listings.html">Listings</a>
+        <a href="settings.html">Settings</a>
+    </nav>
+
+    <h1>Messages</h1>
+
+    <p id="chat-status" role="status" aria-live="polite">
+        Connecting to Firebase…
+    </p>
+
+    <section id="chat-app" class="chat-layout" hidden>
+        <aside class="chat-sidebar">
+            <h2>Your conversations</h2>
+
+            <details class="chat-new">
+                <summary>+ New conversation</summary>
+
+                <form id="new-chat-form">
+                    <label for="recipient-uid">Nickname</label>
+
+                    <input
+                        id="recipient-uid"
+                        name="recipient"
+                        placeholder="Enter a nickname"
+                        maxlength="30"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit">Open chat</button>
+                </form>
+
+                <p class="chat-hint">
+                    Your nickname:
+                    <span id="my-uid"></span>
+                </p>
+            </details>
+
+            <ul
+                id="conversation-list"
+                class="chat-conversations"
+                aria-label="Conversations"
+            ></ul>
+
+            <p id="no-conversations" class="chat-hint">
+                No conversations yet.
+            </p>
+        </aside>
+
+        <section class="chat-thread" aria-label="Messages">
+            <div class="chat-thread-header">
+                <h2 id="conversation-title">Choose a conversation</h2>
+                <p id="conversation-subtitle">
+                    Or start a new one using a user's UID.
+                </p>
+
+                <button type="button" id="delete-chat-button" hidden>
+                    Delete chat
+                </button>
+            </div>
+
+            <div
+                id="message-list"
+                class="chat-messages"
+                role="log"
+                aria-label="Message history"
+                aria-live="polite"
+                aria-relevant="additions"
+            ></div>
+
+            <form id="message-form" class="chat-composer">
+                <label class="chat-sr-only" for="message-input">
+                    Your message
+                </label>
+
+                <textarea
+                    id="message-input"
+                    name="message"
+                    rows="2"
+                    maxlength="2000"
+                    placeholder="Write a message…"
+                    disabled
+                    required
+                ></textarea>
+
+                <button id="send-button" type="submit" disabled>
+                    Send
+                </button>
+            </form>
+        </section>
+    </section>
+
+    <noscript>Enable JavaScript to use chat.</noscript>
+</main>
+
+<script src="../js/footer.js" defer></script>
+</body>
+</html>

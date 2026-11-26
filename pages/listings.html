@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My listings · Loopy</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="../css/listings.css">
+    <link rel="stylesheet" href="../css/header.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <div class="account-nav-page">
+        <nav class="account-nav" aria-label="Account">
+            <a href="profile.html">Profile</a>
+            <a href="chat.html">Chats</a>
+            <a href="listings.html" aria-current="page">Listings</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+    </div>
+
+    <main class="listings-page">
+        <div class="page-heading">
+            <h1>My services</h1>
+            <button type="button" class="create-button" id="add-service-button">+ Add service</button>
+        </div>
+
+        <p id="listings-message" role="status"></p>
+
+        <div class="listings-layout">
+            <section class="listings-panel" aria-labelledby="bookings-title">
+                <h2 class="panel-heading" id="bookings-title">Bookings</h2>
+
+                <fieldset class="booking-switch">
+                    <legend class="visually-hidden">Choose which bookings to show</legend>
+
+                    <input class="visually-hidden" type="radio" name="booking-view"
+                           id="show-incoming" aria-controls="incoming-bookings-list" checked>
+                    <label class="booking-tab" for="show-incoming" id="incoming-bookings-title">
+                        Incoming bookings <span id="incoming-bookings-count"></span>
+                    </label>
+
+                    <input class="visually-hidden" type="radio" name="booking-view"
+                           id="show-mine" aria-controls="my-bookings-list">
+                    <label class="booking-tab" for="show-mine" id="my-bookings-title">
+                        My bookings <span id="my-bookings-count"></span>
+                    </label>
+
+                    <div class="booking-results">
+                        <div id="incoming-bookings-list" role="region" aria-labelledby="incoming-bookings-title">
+                            <p>No one has booked your services yet.</p>
+                        </div>
+                        <div id="my-bookings-list" role="region" aria-labelledby="my-bookings-title">
+                            <p>You haven’t booked any services yet.</p>
+                        </div>
+                    </div>
+                </fieldset>
+            </section>
+
+            <section class="listings-panel services-panel" aria-labelledby="active-services-title">
+                <h2 class="panel-heading" id="active-services-title">
+                    Active services <span id="active-count">0</span>
+                </h2>
+                <div class="listings" id="services-list"></div>
+                <p id="empty-message" hidden>You haven't added any services yet.</p>
+            </section>
+        </div>
+    </main>
+
+    <dialog id="service-dialog" class="service-dialog" aria-labelledby="dialog-heading">
+        <form id="service-form">
+            <h2 id="dialog-heading">Add service</h2>
+
+            <div class="service-form-body">
+                <div class="form-field">
+                    <label for="service-title">Service name</label>
+                    <input id="service-title" name="title" type="text" maxlength="80"
+                           placeholder="For example: Home cleaning" required>
+                </div>
+
+                <div class="service-meta">
+                    <div class="form-field">
+                        <label for="service-category">Category</label>
+                        <select id="service-category" name="category" required>
+                            <option value="">Choose a category</option>
+                            <option value="beauty">Beauty &amp; Grooming</option>
+                            <option value="tattoo">Tattoo &amp; Piercing</option>
+                            <option value="repairs">Home &amp; Repairs</option>
+                            <option value="cleaning">Cleaning &amp; Household Help</option>
+                            <option value="wellness">Wellness &amp; Fitness</option>
+                            <option value="food">Food &amp; Catering</option>
+                            <option value="tutoring">Lessons &amp; Tutoring</option>
+                            <option value="events">Events &amp; Creative Services</option>
+                            <option value="other">Other services</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="service-city">City</label>
+                        <select id="service-city" name="city" required>
+                            <option value="">Choose a city</option>
+                            <option value="Tallinn">Tallinn</option>
+                            <option value="Tartu">Tartu</option>
+                            <option value="Narva">Narva</option>
+                            <option value="Pärnu">Pärnu</option>
+                            <option value="Viljandi">Viljandi</option>
+                            <option value="Rakvere">Rakvere</option>
+                            <option value="Other">Other city</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="service-price">Price per hour (€)</label>
+                        <input id="service-price" name="price" type="number"
+                               min="0" max="100000" step="0.01" placeholder="15" required>
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label for="service-summary">Short description</label>
+                    <textarea id="service-summary" name="summary" rows="2" maxlength="140"
+                              placeholder="For example: Gel manicure with a design of your choice"
+                              aria-describedby="service-summary-hint" required></textarea>
+                    <small id="service-summary-hint">Shown on your service card. Up to 140 characters.</small>
+                </div>
+
+                <div class="form-field">
+                    <label for="service-description">Full description</label>
+                    <textarea id="service-description" name="description" rows="3" maxlength="500"
+                              placeholder="Describe what is included and what the customer can expect"
+                              aria-describedby="service-description-hint" required></textarea>
+                    <small id="service-description-hint">Shown when someone opens your service details.</small>
+                </div>
+
+                <div class="form-field">
+                    <label for="service-photos">Service photos</label>
+                    <div class="photo-picker">
+                        <input id="service-photos" type="file" accept="image/jpeg,image/png,image/webp"
+                               multiple aria-describedby="service-photos-hint">
+                        <span class="photo-picker-button" aria-hidden="true">Choose photos</span>
+                        <span id="photo-selection" role="status">No photos selected</span>
+                    </div>
+                    <small id="service-photos-hint">Choose up to 3 photos. The first photo is the cover.</small>
+                </div>
+            </div>
+
+            <div class="service-form-footer">
+                <p id="form-message" role="status"></p>
+                <div class="dialog-actions">
+                    <button type="button" id="cancel-service-button">Cancel</button>
+                    <button type="submit" class="create-button">Save</button>
+                </div>
+            </div>
+        </form>
+    </dialog>
+
+    <script type="module" src="../js/header.js"></script>
+    <script type="module" src="../js/listings.js"></script>
+    <script src="../js/footer.js" defer></script>
+</body>
+</html>

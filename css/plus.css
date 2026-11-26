@@ -1,0 +1,350 @@
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    overflow-x: clip;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #FFFFFF;
+    color: #252525;
+    font-family: "DM Sans", sans-serif;
+    overflow-x: clip;
+}
+
+#header {
+    width: 100%;
+}
+
+.plus-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(30px, 5vw, 85px);
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: clamp(45px, 6vw, 85px) clamp(24px, 6vw, 90px) 90px;
+}
+
+.plus-info,
+.plus-payment {
+    width: 100%;
+    min-width: 0;
+}
+
+.plus-info h1 {
+    margin: 0 0 5px;
+    color: #252525;
+    font-size: clamp(32px, 3.2vw, 46px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -1px;
+}
+
+.plus-subtitle {
+    margin: 0 0 35px;
+    color: #777777;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.plus-plan {
+    padding: 40px 35px 60px;
+    border: 4px solid #8263E8;
+    border-radius: 38px;
+    background: #FFFFFF;
+    box-shadow: 0 4px 16px rgba(130, 99, 232, 0.28);
+}
+
+.plus-plan h2 {
+    margin: 0 0 4px;
+    color: #252525;
+    font-size: clamp(28px, 2.8vw, 38px);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.plus-sparkle {
+    color: #8263E8;
+}
+
+.plus-price {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 38px;
+}
+
+.plus-price strong {
+    color: #252525;
+    font-size: clamp(40px, 4vw, 54px);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.plus-price span {
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.plus-benefits {
+    display: grid;
+    gap: 17px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.plus-benefits li {
+    position: relative;
+    padding-left: 27px;
+    color: #252525;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.plus-benefits li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+}
+
+.plus-payment h2 {
+    margin: 0 0 28px;
+    color: #252525;
+    font-size: clamp(28px, 3.2vw, 46px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -1px;
+}
+
+#plus-payment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.plus-fields-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+}
+
+.plus-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 8px;
+}
+
+.plus-field label {
+    color: #252525;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.plus-field input,
+.plus-card-element {
+    width: 100%;
+    min-width: 0;
+    height: 54px;
+    padding: 0 22px;
+    border: 1px solid #DDDDDD;
+    border-radius: 30px;
+    background: #FFFFFF;
+    color: #252525;
+    font-family: "DM Sans", sans-serif;
+    font-size: 15px;
+}
+
+.plus-field input::placeholder {
+    color: #999999;
+}
+
+.plus-field input:focus {
+    outline: 2px solid #8263E8;
+    outline-offset: 2px;
+}
+
+.plus-card-element {
+    display: flex;
+    align-items: center;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.plus-card-element.StripeElement--focus {
+    border-color: #8263E8;
+    box-shadow: 0 0 0 2px rgba(130, 99, 232, 0.15);
+}
+
+.plus-card-element.StripeElement--invalid {
+    border-color: #D14343;
+    box-shadow: 0 0 0 2px rgba(209, 67, 67, 0.12);
+}
+
+.plus-card-element.StripeElement--invalid.StripeElement--focus {
+    border-color: #D14343;
+    box-shadow: 0 0 0 2px rgba(209, 67, 67, 0.18);
+}
+
+.plus-card-element .__PrivateStripeElement {
+    width: 100%;
+}
+
+.plus-payment-error {
+    margin: 0;
+    color: #D14343;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.plus-payment-error:empty {
+    display: none;
+}
+
+.plus-payment-error:not(:empty) {
+    padding: 12px 16px;
+    background: #FFF1F1;
+    border: 1px solid #F3C6C6;
+    border-radius: 12px;
+}
+
+.plus-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 5px;
+    color: #252525;
+    font-size: 22px;
+}
+
+.plus-submit {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 30px;
+    background: #8263E8;
+    color: #FFFFFF;
+    font-family: "DM Sans", sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.plus-submit:hover:not(:disabled) {
+    background: #7352D6;
+}
+
+.plus-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.plus-submit:focus-visible {
+    outline: 2px solid #8263E8;
+    outline-offset: 4px;
+}
+
+.plus-payment-note {
+    margin: -8px 0 0;
+    color: #777777;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .plus-page {
+        gap: 30px;
+        padding: 45px 4% 70px;
+    }
+
+    .plus-plan {
+        padding: 30px 25px 45px;
+    }
+
+    .plus-fields-row {
+        gap: 12px;
+    }
+
+    .plus-benefits li {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 700px) {
+    .plus-page {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: 45px;
+        max-width: 550px;
+        padding: 35px 6% 65px;
+    }
+
+    .plus-info h1 {
+        font-size: 36px;
+    }
+
+    .plus-plan {
+        padding: 30px 25px 45px;
+        border-radius: 30px;
+    }
+
+    .plus-payment h2 {
+        font-size: 34px;
+    }
+
+    .plus-fields-row {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 380px) {
+    .plus-page {
+        padding: 25px 5% 50px;
+    }
+
+    .plus-info h1 {
+        font-size: 30px;
+    }
+
+    .plus-plan {
+        padding: 25px 20px 35px;
+    }
+
+    .plus-fields-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .plus-payment h2 {
+        font-size: 30px;
+    }
+
+    .plus-total {
+        font-size: 19px;
+    }
+
+    .plus-submit {
+        font-size: 15px;
+    }
+
+    .plus-payment-error {
+        font-size: 13px;
+    }
+}

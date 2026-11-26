@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Service providers — Loopy</title>
+
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/specialists.css">
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main class="specialists-page">
+        <section class="category-banner">
+            <div class="category-info">
+                <h1 id="category-title">Services</h1>
+                <p id="category-description">Find a service you need</p>
+            </div>
+        </section>
+
+
+        <section class="filters" aria-label="Service filters">
+    <label class="search-field">
+        <span>Search</span>
+        <input
+            type="search"
+            id="service-search"
+            placeholder="Search for a service..."
+        >
+    </label>
+
+    <label>
+        <span>Location</span>
+        <select id="location-filter">
+            <option value="">All locations</option>
+            <option value="Tallinn">Tallinn</option>
+            <option value="Tartu">Tartu</option>
+            <option value="Narva">Narva</option>
+            <option value="Pärnu">Pärnu</option>
+            <option value="Viljandi">Viljandi</option>
+            <option value="Rakvere">Rakvere</option>
+            <option value="Other">Other city</option>
+        </select>
+    </label>
+
+    <label>
+        <span>Price</span>
+        <select id="price-filter">
+            <option value="">Any price</option>
+            <option value="20">Up to €20</option>
+            <option value="50">Up to €50</option>
+            <option value="100">Up to €100</option>
+        </select>
+    </label>
+
+    <label>
+        <span>Rating</span>
+        <select id="rating-filter" disabled>
+            <option value="">Any rating</option>
+        </select>
+    </label>
+</section>
+
+        <section class="providers-section">
+    <h2>Service providers</h2>
+
+    <p id="services-message" role="status"></p>
+
+    <div
+        id="public-services-list"
+        class="services-grid"
+    ></div>
+</section>
+        <dialog id="service-details" aria-labelledby="detail-title">
+    <form method="dialog" class="detail-close">
+        <button type="submit" aria-label="Close details">×</button>
+    </form>
+
+    <div class="detail-layout">
+        <!-- Left column: service photos and provider -->
+        <div class="detail-media">
+            <div id="detail-gallery" hidden>
+                <img id="detail-photo" alt="">
+                <div id="detail-thumbs"></div>
+            </div>
+
+            <div id="detail-provider" class="detail-provider">
+    <span class="detail-provider-avatar" aria-hidden="true">
+        <img id="detail-provider-photo" alt="" hidden>
+        <span id="detail-provider-initial">L</span>
+    </span>
+
+    <span class="detail-provider-info">
+        <strong id="detail-provider-nickname">Service provider</strong>
+        <span id="detail-provider-subtitle"></span>
+    </span>
+
+    <span class="detail-provider-arrow" aria-hidden="true">›</span>
+</div>
+        </div>
+
+        <!-- Right column: service details -->
+        <section class="detail-info">
+            <span id="detail-category" class="detail-category"></span>
+            <h2 id="detail-title"></h2>
+            <p id="detail-price"></p>
+            <p id="detail-description"></p>
+            <p id="detail-city"></p>
+
+            <a id="detail-profile" class="service-action">View Profile →</a>
+        </section>
+    </div>
+</dialog>
+    </main>
+
+
+    <script type="module" src="../js/header.js"></script>
+    <script type="module" src="../js/specialists.js"></script>
+<script src="../js/footer.js" defer></script>
+</body>
+</html>
